@@ -1,0 +1,8 @@
+Step,Rows before,Rows after,Rows removed,What / why
+1. Remove exact duplicate rows,4269,4244,25,Exact repeated records add no new information.
+2. Remove reposted listings,4244,4180,64,Rows identical in every field except listing_id are treated as reposts; keep the first.
+3. Standardize category labels,4180,4180,0,"Trim spaces; normalize fuel case, M/A transmission labels, and city aliases (Bangalore/New Delhi)."
+4. Convert numeric types / invalids,4180,4180,0,"Convert numeric columns; impossible years, negative km, non-positive engine/mileage/price become missing."
+5. Handle extreme values,4180,4180,0,"Set price > ₹100 lakh to missing as likely typo; cap km above 500,000 to retain records while limiting extreme influence."
+6. Impute missing values,4180,4180,0,Owners: mode; engine/mileage: fuel-group median; EV values=0; price: make+body median then global median; year: median.
+"7. Feature engineering, one-hot encoding and scaling",4180,4180,0,Add six features; one-hot encode categorical columns; standardize numeric predictors. price_lakh remains unscaled.
